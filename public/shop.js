@@ -24,7 +24,7 @@ function normalizeSearch(v){return String(v??'').toLocaleLowerCase('ar').normali
   function matchesProduct(p,q){const n=normalizeSearch(q);if(!n)return true;const hay=productSearchText(p);return n.split(/\s+/).filter(Boolean).every(term=>hay.includes(term));}
   function renderSelected(){const el=document.getElementById('selectedTrack');if(!el)return;const items=[...state.products].filter(p=>p.active!==false).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,6);el.innerHTML=items.length?items.map(card).join(''):'<div class="empty">لا توجد منتجات منشورة حتى الآن.</div>';bind(el);} 
 
-  window.NesmaShop={state,load,renderGrid,renderWishlist,renderCart,renderSelected,money,setCurrency,CURRENCIES,normalizeSearch,matchesProduct,productSearchText};
+  window.NesmaShop={state,load,renderGrid,renderWishlist,renderCart,renderSelected,money,setCurrency,CURRENCIES,normalizeSearch,matchesProduct,productSearchText,card,bind};
   window.SutoolShop=window.NesmaShop;
   document.addEventListener('DOMContentLoaded',async()=>{await load();renderSelected();renderWishlist();renderCart();});
 })();
